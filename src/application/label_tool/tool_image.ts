@@ -191,19 +191,22 @@ class LabelToolImage{
             if (channelName === "vehicle_camera_basler_16mm") {
                 const currentFileIdx = this.labelTool.currentFrameIndex;
                 const frame_properties = this.labelTool.frameProperties[currentFileIdx];
-                const vehicleToInfrastructureTransformationMatrix = frame_properties["transforms"]["vehicle_lidar_robosense_to_s110_lidar_ouster_south"]["transform_src_to_dst"]["matrix4x4"];
-                // convert to THREE.js 4x4 matrix
-                const vehicleToInfrastructureTransformationMatrix4x4 = new THREE.Matrix4();
-                vehicleToInfrastructureTransformationMatrix4x4.set(
-                    vehicleToInfrastructureTransformationMatrix[0][0], vehicleToInfrastructureTransformationMatrix[0][1], vehicleToInfrastructureTransformationMatrix[0][2], vehicleToInfrastructureTransformationMatrix[0][3],
-                    vehicleToInfrastructureTransformationMatrix[1][0], vehicleToInfrastructureTransformationMatrix[1][1], vehicleToInfrastructureTransformationMatrix[1][2], vehicleToInfrastructureTransformationMatrix[1][3],
-                    vehicleToInfrastructureTransformationMatrix[2][0], vehicleToInfrastructureTransformationMatrix[2][1], vehicleToInfrastructureTransformationMatrix[2][2], vehicleToInfrastructureTransformationMatrix[2][3],
-                    vehicleToInfrastructureTransformationMatrix[3][0], vehicleToInfrastructureTransformationMatrix[3][1], vehicleToInfrastructureTransformationMatrix[3][2], vehicleToInfrastructureTransformationMatrix[3][3]
-                );
-                const infraToVehicleTransformationMatrix = vehicleToInfrastructureTransformationMatrix4x4.clone().invert();
-                const point4DHomogeneousVector = new THREE.Vector4(point4DHomogeneous[0], point4DHomogeneous[1], point4DHomogeneous[2], point4DHomogeneous[3]);
-                point4DHomogeneousVector.applyMatrix4(infraToVehicleTransformationMatrix);
-                point4DHomogeneous = [point4DHomogeneousVector.x, point4DHomogeneousVector.y, point4DHomogeneousVector.z, point4DHomogeneousVector.w];
+                const vehicleToInfrastructureTransformationMatrix =
+                    frame_properties?.transforms?.vehicle_lidar_robosense_to_s110_lidar_ouster_south?.transform_src_to_dst?.matrix4x4;
+                if (vehicleToInfrastructureTransformationMatrix) {
+                    // convert to THREE.js 4x4 matrix
+                    const vehicleToInfrastructureTransformationMatrix4x4 = new THREE.Matrix4();
+                    vehicleToInfrastructureTransformationMatrix4x4.set(
+                        vehicleToInfrastructureTransformationMatrix[0][0], vehicleToInfrastructureTransformationMatrix[0][1], vehicleToInfrastructureTransformationMatrix[0][2], vehicleToInfrastructureTransformationMatrix[0][3],
+                        vehicleToInfrastructureTransformationMatrix[1][0], vehicleToInfrastructureTransformationMatrix[1][1], vehicleToInfrastructureTransformationMatrix[1][2], vehicleToInfrastructureTransformationMatrix[1][3],
+                        vehicleToInfrastructureTransformationMatrix[2][0], vehicleToInfrastructureTransformationMatrix[2][1], vehicleToInfrastructureTransformationMatrix[2][2], vehicleToInfrastructureTransformationMatrix[2][3],
+                        vehicleToInfrastructureTransformationMatrix[3][0], vehicleToInfrastructureTransformationMatrix[3][1], vehicleToInfrastructureTransformationMatrix[3][2], vehicleToInfrastructureTransformationMatrix[3][3]
+                    );
+                    const infraToVehicleTransformationMatrix = vehicleToInfrastructureTransformationMatrix4x4.clone().invert();
+                    const point4DHomogeneousVector = new THREE.Vector4(point4DHomogeneous[0], point4DHomogeneous[1], point4DHomogeneous[2], point4DHomogeneous[3]);
+                    point4DHomogeneousVector.applyMatrix4(infraToVehicleTransformationMatrix);
+                    point4DHomogeneous = [point4DHomogeneousVector.x, point4DHomogeneousVector.y, point4DHomogeneousVector.z, point4DHomogeneousVector.w];
+                }
             }
 
             let projectionMatrix;

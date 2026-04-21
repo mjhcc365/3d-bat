@@ -244,6 +244,12 @@ class LabelTool {
         document.getElementById('right-btn')!.addEventListener('click', () => {
             this.nextFrame();
         });
+        const newBoxBtn = document.getElementById('new-box-btn');
+        if (newBoxBtn) {
+            newBoxBtn.addEventListener('click', () => {
+                this.labelTool3D.addNewBoundingBoxFromButton();
+            });
+        }
     }
 
     initTimer() {

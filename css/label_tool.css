@@ -49,6 +49,24 @@ body {
     height: 50px;
 }
 
+#new-box-btn {
+    position: absolute;
+    left: 8px;
+    top: 56px;
+    z-index: 50;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #f3f3f3;
+    background-color: #454545;
+    border: 1px solid #5a5a5a;
+    border-radius: 2px;
+}
+
+#new-box-btn:hover {
+    background-color: #525252;
+}
+
 #left-btn {
     position: absolute;
     left: 0px;

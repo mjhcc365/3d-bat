@@ -1,0 +1,49 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "async-mutex": "^0.3.2",
+    "dat.gui": "^0.7.7",
+    "detector-webgl": "^2.0.0",
+    "jquery": "^3.6.0",
+    "jszip": "^2.0.0",
+    "keycode-js": "^3.1.0",
+    "openfl": "^8.9.6",
+    "path-browserify": "^1.0.1",
+    "raphael": "^2.3.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.127.0",
+    "three-orbitcontrols-ts": "git+https://github.com/nicolaspanel/three-orbitcontrols-ts.git",
+    "uuid": "^8.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/dat.gui": "^0.7.7",
+    "@types/jquery": "^3.5.5",
+    "@types/node": "^24.12.2",
+    "@types/path-browserify": "^1.0.0",
+    "@types/raphael": "^2.3.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.127.0",
+    "@types/uuid": "^8.3.4",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.4"
+  }
+}

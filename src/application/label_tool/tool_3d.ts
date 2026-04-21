@@ -2348,6 +2348,63 @@ class LabelTool3D {
         }
     }
 
+    /** 工具栏「新建框」：俯视时在画面中心与地面的交点放置当前类别默认尺寸的 3D 框；透视模式下放在世界原点，可再拖动。 */
+    addNewBoundingBoxFromButton() {
+        for (let i = 0; i < this.folderBoundingBox3DArray.length; i++) {
+            if (this.folderBoundingBox3DArray[i] !== undefined) {
+                this.folderBoundingBox3DArray[i].close();
+            }
+        }
+
+        let pos: Vector3;
+        if (this.birdsEyeViewFlag) {
+            const p = this.intersectGroundPlaneAtNdc(0, 0);
+            pos = p ?? new Vector3(0, 0, 0);
+        } else {
+            pos = new Vector3(0, 0, 0);
+        }
+
+        const objectClass = this.annotationClasses.getCurrentClass();
+        let scale: Vector3;
+        if (this.labelTool.defaultObjectSizes[objectClass]?.length === 3) {
+            scale = new Vector3(
+                this.labelTool.defaultObjectSizes[objectClass][0],
+                this.labelTool.defaultObjectSizes[objectClass][1],
+                this.labelTool.defaultObjectSizes[objectClass][2],
+            );
+        } else {
+            const d = this.labelTool.defaultObjectSizes.default;
+            scale = new Vector3(d[0], d[1], d[2]);
+        }
+
+        const insertIndex = this.getInsertIndex();
+        const trackId = this.getTrackId();
+        this.setClickedObjectIndexPrevious();
+        const rot = new Euler(0, 0, 0);
+        this.addAnnotationObjectFromRect(pos, scale, rot, trackId, insertIndex, objectClass, false);
+    }
+
+    private intersectGroundPlaneAtNdc(ndcX: number, ndcY: number): Vector3 | null {
+        const groundPlane = new Mesh(
+            new PlaneGeometry(2 * this.gridSize, 2 * this.gridSize),
+            new MeshBasicMaterial({
+                color: 0x000000,
+                wireframe: false,
+                transparent: true,
+                opacity: 0,
+                side: DoubleSide,
+            }),
+        );
+        groundPlane.position.set(0, 0, -10);
+        groundPlane.updateMatrixWorld(true);
+        const ray = this.createRaycaster(new Vector2(ndcX, ndcY));
+        const hits = ray.intersectObjects([groundPlane], false);
+        if (hits.length > 0) {
+            const p = hits[0].point;
+            return new Vector3(p.x, p.y, 0);
+        }
+        return null;
+    }
 
     mouseUpLogic(ev: MouseEvent) {
         this.dragControls = false;

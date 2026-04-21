@@ -1,0 +1,33 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.app__bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #e5e4e7;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.app__hint {
+  font-size: 0.875rem;
+  color: #6b6375;
+}
+
+.app__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.app__viewport {
+  flex: 1;
+  min-height: 320px;
+  background: #0f1115;
+}
